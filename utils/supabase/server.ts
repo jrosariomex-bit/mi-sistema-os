@@ -5,8 +5,8 @@ export async function createClient() {
   const cookieStore = await cookies()
 
   return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!.trim,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!.trim,
+    (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\s/g, ""),
+    (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "").replace(/\s/g, "")
     {
       cookies: {
         getAll() {
