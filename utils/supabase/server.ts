@@ -6,7 +6,7 @@ export async function createClient() {
 
   return createServerClient(
     (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\s/g, ""),
-    (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "").replace(/\s/g, "")
+    (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "").replace(/\s/g, ""),
     {
       cookies: {
         getAll() {
